@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema POO - Loja de Eletrodomésticos</title>
+    <link rel="stylesheet" href="style_new.css">
+</head>
+<body>
+    <!-- Titlebar -->
+    <div class="titlebar">
+        <div class="title">Sistema POO - Loja de Eletrodomésticos</div>
+        <div class="titlebar-controls">
+            <button onclick="toggleExplorador()">📂 Explorador</button>
+            <button onclick="toggleDemo()">▶️ Demo</button>
+        </div>
+    </div>
+
+    <div class="vscode-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>EXPLORADOR DE ARQUIVOS</h3>
+            </div>
+            
+            <div class="file-tree">
+                <div class="folder-section">
+                    <div class="folder-title">
+                        <span class="folder-icon">📂</span> src/
+                    </div>
+                    
+                    <div class="file-item active" onclick="abrirArquivo('app')">
+                        <span class="file-icon">☕</span> App.java
+                    </div>
+                    
+                    <div class="file-item" onclick="abrirArquivo('produto')">
+                        <span class="file-icon">☕</span> Produto.java
+                    </div>
+                    
+                    <div class="file-item" onclick="abrirArquivo('eletronicos')">
+                        <span class="file-icon">☕</span> Eletronicos.java
+                    </div>
+                    
+                    <div class="file-item" onclick="abrirArquivo('tvs')">
+                        <span class="file-icon">☕</span> Tvs.java
+                    </div>
+                    
+                    <div class="file-item" onclick="abrirArquivo('computadores')">
+                        <span class="file-icon">☕</span> Computadores.java
+                    </div>
+                    
+                    <div class="file-item" onclick="abrirArquivo('radios')">
+                        <span class="file-icon">☕</span> Radios.java
+                    </div>
+                    
+                    <div class="file-item" onclick="abrirArquivo('cliente')">
+                        <span class="file-icon">☕</span> Cliente.java
+                    </div>
+                    
+                    <div class="file-item" onclick="abrirArquivo('pedido')">
+                        <span class="file-icon">☕</span> Pedido.java
+                    </div>
+                </div>
+                
+                <div class="folder-section">
+                    <div class="folder-title">
+                        <span class="folder-icon">📂</span> docs/
+                    </div>
+                    
+                    <div class="file-item" onclick="abrirArquivo('conceitos')">
+                        <span class="file-icon">📄</span> CONCEITOS_POO.md
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Area -->
+        <div class="main-area">
+            <!-- Tabs -->
+            <div class="tabs-bar">
+                <div class="tab active">
+                    <span class="tab-icon">☕</span>
+                    <span class="tab-name">App.java</span>
+                </div>
+            </div>
+
+            <!-- Content Panels -->
+            <div class="content-panels">
+                <!-- Editor Panel -->
+                <div class="editor-panel">
+                    <div class="editor-header">
+                        <div class="breadcrumb">
+                            <span class="breadcrumb-item">src</span>
+                            <span class="breadcrumb-separator">›</span>
+                            <span class="breadcrumb-item" id="currentFile">App.java</span>
+                        </div>
+                        <div class="editor-info">
+                            <span id="lineInfo">Linhas: 0</span>
+                        </div>
+                    </div>
+
+                    <div class="code-container">
+                        <div class="line-numbers" id="lineNumbers"></div>
+                        <div class="code-content">
+                            <pre id="codeDisplay"></pre>
+                        </div>
+                    </div>
+
+                    <div class="code-explanation">
+                        <h4>📝 Sobre este arquivo</h4>
+                        <div id="explanationContent"></div>
+                    </div>
+                </div>
+
+                <!-- Demo Panel -->
+                <div class="demo-panel" id="demoPanel">
+                    <div class="demo-header">
+                        <h3>▶️ DEMONSTRAÇÃO INTERATIVA</h3>
+                    </div>
+
+                    <nav class="menu">
+                        <button class="menu-btn active" onclick="mostrarSecao('cadastro-produto')">
+                            📦 Cadastrar Produto
+                        </button>
+                        <button class="menu-btn" onclick="mostrarSecao('lista-produtos')">
+                            📋 Lista Produtos
+                        </button>
+                        <button class="menu-btn" onclick="mostrarSecao('cadastro-cliente')">
+                            👤 Cadastrar Cliente
+                        </button>
+                        <button class="menu-btn" onclick="mostrarSecao('lista-clientes')">
+                            👥 Lista Clientes
+                        </button>
+                    </nav>
+
+                    <div class="demo-content">
+                        <!-- Cadastro de Produto -->
+                        <section id="cadastro-produto" class="secao active">
+                            <h2>📦 Cadastrar Produto</h2>
+                            <form id="formProduto" onsubmit="cadastrarProduto(event)">
+                                <div class="form-group">
+                                    <label for="tipoProduto">Tipo de Produto:</label>
+                                    <select id="tipoProduto" onchange="mostrarCamposEspecificos()" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="tv">TV</option>
+                                        <option value="computador">Computador</option>
+                                        <option value="radio">Rádio</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="nomeProduto">Nome:</label>
+                                    <input type="text" id="nomeProduto" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="marcaProduto">Marca:</label>
+                                    <input type="text" id="marcaProduto" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="valorProduto">Valor (R$):</label>
+                                    <input type="number" id="valorProduto" step="0.01" required>
+                                </div>
+
+                                <div id="campoTV" class="campo-especifico" style="display: none;">
+                                    <div class="form-group">
+                                        <label for="tamanhoTV">Tamanho (polegadas):</label>
+                                        <input type="number" id="tamanhoTV">
+                                    </div>
+                                </div>
+
+                                <div id="campoComputador" class="campo-especifico" style="display: none;">
+                                    <div class="form-group">
+                                        <label for="ramComputador">Memória RAM (GB):</label>
+                                        <input type="number" id="ramComputador">
+                                    </div>
+                                </div>
+
+                                <div id="campoRadio" class="campo-especifico" style="display: none;">
+                                    <div class="form-group">
+                                        <label for="potenciaRadio">Potência (W):</label>
+                                        <input type="number" id="potenciaRadio">
+                                    </div>
+                                </div>
+
+                                <button type="submit">✅ Cadastrar Produto</button>
+                            </form>
+                        </section>
+
+                        <!-- Lista de Produtos -->
+                        <section id="lista-produtos" class="secao">
+                            <h2>📋 Produtos Cadastrados</h2>
+                            <div id="listaProdutosContainer">
+                                <p class="vazio">Nenhum produto cadastrado ainda.</p>
+                            </div>
+                        </section>
+
+                        <!-- Cadastro de Cliente -->
+                        <section id="cadastro-cliente" class="secao">
+                            <h2>👤 Cadastrar Cliente</h2>
+                            <form id="formCliente" onsubmit="cadastrarCliente(event)">
+                                <div class="form-group">
+                                    <label for="nomeCliente">Nome:</label>
+                                    <input type="text" id="nomeCliente" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="telefoneCliente">Telefone:</label>
+                                    <input type="tel" id="telefoneCliente" required>
+                                </div>
+
+                                <button type="submit">✅ Cadastrar Cliente</button>
+                            </form>
+                        </section>
+
+                        <!-- Lista de Clientes -->
+                        <section id="lista-clientes" class="secao">
+                            <h2>👥 Clientes Cadastrados</h2>
+                            <div id="listaClientesContainer">
+                                <p class="vazio">Nenhum cliente cadastrado ainda.</p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificação -->
+    <div class="notificacao" id="notificacao"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

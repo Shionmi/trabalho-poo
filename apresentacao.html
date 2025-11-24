@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabalho POO - Grupo I</title>
+    <link rel="stylesheet" href="apresentacao.css">
+</head>
+<body>
+    <!-- SLIDE 1: CAPA -->
+    <section class="slide slide-capa active">
+        <div class="capa-content">
+            <h1>Cadastro de Eletrodomésticos</h1>
+            <h2>Sistema de Loja - Projeto POO</h2>
+            
+            <div class="grupo-info">
+                <h3>GRUPO I</h3>
+                <div class="integrantes">
+                    <p>👤 Henrique</p>
+                    <p>👤 Veridiana</p>
+                    <p>👤 Antônio</p>
+                    <p>👤 André</p>
+                </div>
+            </div>
+            
+            <p class="subtitulo">Programação Orientada a Objetos - 2025</p>
+            <button class="btn-proximo" onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 2: DESCRIÇÃO DO PROJETO -->
+    <section class="slide">
+        <h2>1. Descrição do Projeto</h2>
+        
+        <div class="box">
+            <h3>📋 Objetivo</h3>
+            <p>Sistema de cadastro de produtos eletrodomésticos para uma loja, com gerenciamento de clientes e pedidos.</p>
+        </div>
+
+        <div class="box">
+            <h3>🎯 Regras de Negócio</h3>
+            <ul>
+                <li><strong>Produtos:</strong> Todo produto deve ter código, nome, marca e valor</li>
+                <li><strong>Categorias:</strong> Sistema gerencia 3 tipos: TVs, Computadores e Rádios</li>
+                <li><strong>Especificações:</strong> Cada tipo tem atributo único (tamanho, RAM, potência)</li>
+                <li><strong>Clientes:</strong> Cadastro básico com ID, nome e telefone</li>
+                <li><strong>Pedidos:</strong> Um pedido contém um cliente e vários produtos</li>
+                <li><strong>Cálculos:</strong> Sistema calcula parcelamento de produtos e pedidos</li>
+            </ul>
+        </div>
+
+        <div class="box">
+            <h3>⚙️ Funcionalidades</h3>
+            <ul>
+                <li>✅ Cadastrar produtos (TV, Computador, Rádio)</li>
+                <li>✅ Listar todos os produtos cadastrados</li>
+                <li>✅ Cadastrar clientes</li>
+                <li>✅ Listar todos os clientes cadastrados</li>
+                <li>✅ Alterar valor de produtos</li>
+                <li>✅ Calcular parcelamento de compras</li>
+                <li>✅ Criar pedidos com produtos e clientes</li>
+            </ul>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 3: DEMONSTRAÇÃO DO SISTEMA -->
+    <section class="slide">
+        <h2>2. Demonstração do Sistema</h2>
+        
+        <div class="demo-container">
+            <div class="terminal">
+                <div class="terminal-header">Terminal - Sistema em Execução</div>
+                <div class="terminal-body">
+<pre>====================================
+  LOJA DE ELETRODOMÉSTICOS
+====================================
+
+===== MENU =====
+1 - Cadastrar Produto
+2 - Listar Produtos
+3 - Cadastrar Cliente
+4 - Listar Clientes
+0 - Sair
+================
+Escolha uma opção: <span class="cursor">1</span>
+
+=== CADASTRAR PRODUTO ===
+1 - TV
+2 - Computador
+3 - Rádio
+Tipo: <span class="input">1</span>
+Nome: <span class="input">Smart TV</span>
+Marca: <span class="input">Samsung</span>
+Valor: R$ <span class="input">2500.00</span>
+Tamanho (polegadas): <span class="input">55</span>
+
+Produto cadastrado! Código: 1
+</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: ESTRUTURA DO PROJETO -->
+    <section class="slide">
+        <h2>3. Estrutura do Projeto</h2>
+        
+        <div class="estrutura">
+            <div class="box">
+                <h3>📁 Arquivos do Projeto</h3>
+                <ul class="file-list">
+                    <li>📄 <strong>App.java</strong> - Classe principal (main)</li>
+                    <li>📄 <strong>Produto.java</strong> - Classe abstrata base</li>
+                    <li>📄 <strong>Eletronicos.java</strong> - Classe de eletrônicos</li>
+                    <li>📄 <strong>Tvs.java</strong> - Classe específica TV</li>
+                    <li>📄 <strong>Computadores.java</strong> - Classe específica Computador</li>
+                    <li>📄 <strong>Radios.java</strong> - Classe específica Rádio</li>
+                    <li>📄 <strong>Cliente.java</strong> - Classe de cliente</li>
+                    <li>📄 <strong>Pedido.java</strong> - Classe de pedido</li>
+                </ul>
+            </div>
+
+            <div class="box">
+                <h3>🏗️ Hierarquia de Classes</h3>
+                <div class="hierarquia">
+                    <div class="nivel">
+                        <div class="classe abstrata">Produto (abstrata)</div>
+                    </div>
+                    <div class="seta">↓</div>
+                    <div class="nivel">
+                        <div class="classe">Eletronicos</div>
+                    </div>
+                    <div class="seta">↓</div>
+                    <div class="nivel multiple">
+                        <div class="classe">Tvs</div>
+                        <div class="classe">Computadores</div>
+                        <div class="classe">Radios</div>
+                    </div>
+                </div>
+
+                <div class="hierarquia" style="margin-top: 30px;">
+                    <div class="nivel">
+                        <div class="classe independente">Cliente (independente)</div>
+                    </div>
+                    <div class="nivel" style="margin-top: 20px;">
+                        <div class="classe composta">Pedido (composição)</div>
+                        <p style="font-size: 12px; margin-top: 10px; color: #666;">
+                            Contém: Cliente + ArrayList&lt;Produto&gt;
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: CONCEITOS POO - ABSTRAÇÃO -->
+    <section class="slide">
+        <h2>4. Conceitos de POO Aplicados</h2>
+        
+        <div class="conceito-header">
+            <h3>✅ 1. ABSTRAÇÃO</h3>
+        </div>
+
+        <div class="box">
+            <h4>📍 Localização: Produto.java (linha 1)</h4>
+            <div class="code-box">
+<pre><code>public <span class="keyword">abstract class</span> Produto {
+    protected int codigo;
+    protected String nome;
+    protected String marca;
+    protected double valor;
+    
+    // Construtor e métodos...
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="box explicacao">
+            <h4>💡 O que é?</h4>
+            <p>A classe <strong>Produto</strong> é abstrata, ou seja, <strong>não pode ser instanciada diretamente</strong>. Ela representa uma ideia genérica de "produto" que serve como molde para produtos específicos.</p>
+            
+            <h4>🎯 Por que usar?</h4>
+            <p>Não faz sentido criar um "Produto" genérico. Todo produto da loja é uma TV, Computador ou Rádio. A abstração força que apenas as classes específicas sejam criadas.</p>
+            
+            <h4>📌 Exemplo prático:</h4>
+            <div class="exemplo">
+                <p class="errado">❌ <code>Produto p = new Produto(1, "Nome", "Marca", 100);</code> // ERRO!</p>
+                <p class="certo">✅ <code>Produto p = new Tvs(1, "Smart TV", "Samsung", 2500, 55);</code> // CORRETO!</p>
+            </div>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: ENCAPSULAMENTO -->
+    <section class="slide">
+        <div class="conceito-header">
+            <h3>✅ 2. ENCAPSULAMENTO</h3>
+        </div>
+
+        <div class="box">
+            <h4>📍 Localização: Todas as classes</h4>
+            <div class="code-box">
+<pre><code>// Produto.java (linhas 4-7)
+<span class="keyword">protected</span> int codigo;
+<span class="keyword">protected</span> String nome;
+<span class="keyword">protected</span> String marca;
+<span class="keyword">protected</span> double valor;
+
+// Cliente.java (linhas 5-7)
+<span class="keyword">private</span> int id;
+<span class="keyword">private</span> String nome;
+<span class="keyword">private</span> String telefone;
+
+// Getters e Setters
+<span class="keyword">public</span> int getCodigo() {
+    return codigo;
+}
+
+<span class="keyword">public void</span> setCodigo(int codigo) {
+    this.codigo = codigo;
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="box explicacao">
+            <h4>💡 O que é?</h4>
+            <p>Os atributos são declarados como <strong>private</strong> ou <strong>protected</strong>, impedindo acesso direto de fora da classe. O acesso é feito através de métodos públicos (getters e setters).</p>
+            
+            <h4>🎯 Por que usar?</h4>
+            <ul>
+                <li>🔒 Protege os dados contra alterações indevidas</li>
+                <li>✅ Permite validações antes de modificar valores</li>
+                <li>🛡️ Controla quem pode acessar cada informação</li>
+            </ul>
+            
+            <h4>📌 Diferença entre private e protected:</h4>
+            <div class="comparacao">
+                <div><strong>private:</strong> Só a própria classe acessa</div>
+                <div><strong>protected:</strong> A classe e suas filhas acessam</div>
+            </div>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: HERANÇA -->
+    <section class="slide">
+        <div class="conceito-header">
+            <h3>✅ 3. HERANÇA</h3>
+        </div>
+
+        <div class="box">
+            <h4>📍 Localização: Eletronicos.java (linha 4), Tvs.java (linha 4)</h4>
+            <div class="code-box">
+<pre><code>// Eletronicos.java
+public class Eletronicos <span class="keyword">extends</span> Produto {
+    private String tipo;
+    
+    public Eletronicos(int codigo, String nome, String marca, 
+                       double valor, String tipo) {
+        <span class="keyword">super</span>(codigo, nome, marca, valor);
+        this.tipo = tipo;
+    }
+}
+
+// Tvs.java
+public class Tvs <span class="keyword">extends</span> Eletronicos {
+    private int tamanho;
+    
+    public Tvs(int codigo, String nome, String marca, 
+               double valor, int tamanho) {
+        <span class="keyword">super</span>(codigo, nome, marca, valor, "TV");
+        this.tamanho = tamanho;
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="box explicacao">
+            <h4>💡 O que é?</h4>
+            <p><strong>Herança em 3 níveis:</strong> Produto → Eletronicos → Tvs/Computadores/Radios</p>
+            <p>Cada classe filha <strong>herda</strong> todos os atributos e métodos da classe pai e adiciona suas próprias características.</p>
+            
+            <h4>🎯 Reutilização de Código:</h4>
+            <div class="heranca-beneficios">
+                <p>✅ <strong>Tvs</strong> herda: codigo, nome, marca, valor (de Produto)</p>
+                <p>✅ <strong>Tvs</strong> herda: tipo (de Eletronicos)</p>
+                <p>✅ <strong>Tvs</strong> adiciona: tamanho (específico)</p>
+            </div>
+            
+            <h4>📌 Palavra-chave super():</h4>
+            <p>Chama o construtor da classe pai para inicializar os atributos herdados.</p>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 8: POLIMORFISMO -->
+    <section class="slide">
+        <div class="conceito-header">
+            <h3>✅ 4. POLIMORFISMO</h3>
+        </div>
+
+        <div class="box">
+            <h4>📍 Localização: Produto.java, Eletronicos.java, Tvs.java</h4>
+            <div class="code-box">
+<pre><code>// Produto.java (método original)
+public void imprimeFichaProduto() {
+    System.out.println("=== PRODUTO ===");
+    System.out.println("Código: " + codigo);
+    System.out.println("Nome: " + nome);
+    // ...
+}
+
+// Eletronicos.java (sobrescrita 1)
+<span class="keyword">@Override</span>
+public void imprimeFichaProduto() {
+    <span class="keyword">super</span>.imprimeFichaProduto();
+    System.out.println("Tipo: " + tipo);
+}
+
+// Tvs.java (sobrescrita 2)
+<span class="keyword">@Override</span>
+public void imprimeFichaProduto() {
+    <span class="keyword">super</span>.imprimeFichaProduto();
+    System.out.println("Tamanho: " + tamanho + " polegadas");
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="box explicacao">
+            <h4>💡 O que é?</h4>
+            <p>O mesmo método <code>imprimeFichaProduto()</code> tem <strong>comportamentos diferentes</strong> em cada classe. Cada uma adiciona suas informações específicas.</p>
+            
+            <h4>🎯 Resultado prático:</h4>
+            <div class="polimorfismo-exemplo">
+<pre>TV imprime:
+=== PRODUTO ===
+Código: 1
+Nome: Smart TV
+Tipo: TV
+Tamanho: 55 polegadas
+
+Computador imprime:
+=== PRODUTO ===
+Código: 2
+Nome: Notebook
+Tipo: Computador
+RAM: 16 GB</pre>
+            </div>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 9: COMPOSIÇÃO E AGREGAÇÃO -->
+    <section class="slide">
+        <div class="conceito-header">
+            <h3>✅ 5. COMPOSIÇÃO E AGREGAÇÃO</h3>
+        </div>
+
+        <div class="box">
+            <h4>📍 Localização: Pedido.java (linhas 8-10)</h4>
+            <div class="code-box">
+<pre><code>public class Pedido {
+    private int numeroPedido;
+    private Cliente cliente;              // <span class="destaque">TEM UM</span> Cliente
+    private ArrayList&lt;Produto&gt; produtos;  // <span class="destaque">TEM VÁRIOS</span> Produtos
+    private Date dataPedido;
+    private double valorTotal;
+    
+    public Pedido(int numeroPedido, Cliente cliente) {
+        this.numeroPedido = numeroPedido;
+        this.cliente = cliente;
+        this.produtos = new ArrayList&lt;&gt;();
+        this.dataPedido = new Date();
+    }
+    
+    public void adicionaProduto(Produto produto) {
+        produtos.add(produto);
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="box explicacao">
+            <h4>💡 O que é?</h4>
+            <p>A classe <strong>Pedido</strong> é composta por outras classes. Ela <strong>contém</strong> um Cliente e uma lista de Produtos.</p>
+            
+            <h4>🎯 Relacionamentos:</h4>
+            <div class="relacionamento">
+                <div class="rel-item">
+                    <strong>Composição:</strong> Pedido TEM UM Cliente
+                    <p>Sem cliente, não existe pedido</p>
+                </div>
+                <div class="rel-item">
+                    <strong>Agregação:</strong> Pedido TEM VÁRIOS Produtos
+                    <p>Produtos podem existir independentemente</p>
+                </div>
+            </div>
+            
+            <h4>📌 Exemplo prático:</h4>
+<pre>Pedido #1:
+  Cliente: João Silva
+  Produtos: [Smart TV, Mouse, Teclado]
+  Total: R$ 3.500,00</pre>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 10: USO DE CLASSES -->
+    <section class="slide">
+        <div class="conceito-header">
+            <h3>✅ 6. USO DE CLASSES</h3>
+        </div>
+
+        <div class="box">
+            <h4>📍 Localização: Todas as classes do projeto</h4>
+            <p>O projeto possui <strong>8 classes</strong> organizadas:</p>
+        </div>
+
+        <div class="classes-grid">
+            <div class="classe-card">
+                <h4>App</h4>
+                <p>Classe principal com método main(). Controla o menu e fluxo do programa.</p>
+            </div>
+            <div class="classe-card">
+                <h4>Produto</h4>
+                <p>Classe abstrata base. Define estrutura comum de todos os produtos.</p>
+            </div>
+            <div class="classe-card">
+                <h4>Eletronicos</h4>
+                <p>Classe intermediária. Agrupa produtos eletrônicos.</p>
+            </div>
+            <div class="classe-card">
+                <h4>Tvs</h4>
+                <p>Classe específica. Representa televisores com atributo tamanho.</p>
+            </div>
+            <div class="classe-card">
+                <h4>Computadores</h4>
+                <p>Classe específica. Representa computadores com atributo RAM.</p>
+            </div>
+            <div class="classe-card">
+                <h4>Radios</h4>
+                <p>Classe específica. Representa rádios com atributo potência.</p>
+            </div>
+            <div class="classe-card">
+                <h4>Cliente</h4>
+                <p>Classe independente. Representa clientes da loja.</p>
+            </div>
+            <div class="classe-card">
+                <h4>Pedido</h4>
+                <p>Classe de relacionamento. Une clientes e produtos.</p>
+            </div>
+        </div>
+
+        <div class="box explicacao">
+            <h4>💡 Por que usar classes?</h4>
+            <p>Cada classe tem uma <strong>responsabilidade específica</strong>, tornando o código organizado, reutilizável e fácil de manter.</p>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 11: CLASSE ABSTRATA -->
+    <section class="slide">
+        <div class="conceito-header">
+            <h3>✅ 7. CLASSE ABSTRATA</h3>
+        </div>
+
+        <div class="box">
+            <h4>📍 Localização: Produto.java (linha 1)</h4>
+            <div class="code-box">
+<pre><code>public <span class="keyword">abstract class</span> Produto {
+    protected int codigo;
+    protected String nome;
+    protected String marca;
+    protected double valor;
+    
+    // Construtor concreto
+    public Produto(int codigo, String nome, String marca, double valor) {
+        this.codigo = codigo;
+        this.nome = nome;
+        this.marca = marca;
+        this.valor = valor;
+    }
+    
+    // Método concreto
+    public void imprimeFichaProduto() {
+        System.out.println("=== PRODUTO ===");
+        System.out.println("Código: " + codigo);
+    }
+    
+    // Método concreto
+    public void alteraValorProduto(double novoValor) {
+        this.valor = novoValor;
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="box explicacao">
+            <h4>💡 Características:</h4>
+            <ul>
+                <li>✅ Declarada com palavra-chave <code>abstract</code></li>
+                <li>✅ <strong>Não pode ser instanciada</strong> diretamente</li>
+                <li>✅ Pode ter métodos concretos (com implementação)</li>
+                <li>✅ Serve como modelo para classes filhas</li>
+            </ul>
+            
+            <h4>🎯 Diferença de Interface:</h4>
+            <p>Nossa classe abstrata tem métodos implementados. Uma interface teria apenas assinaturas de métodos.</p>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 12: ATRIBUTO E MÉTODO PROTEGIDO -->
+    <section class="slide">
+        <div class="conceito-header">
+            <h3>✅ 8. ATRIBUTO E MÉTODO PROTEGIDO</h3>
+        </div>
+
+        <div class="box">
+            <h4>📍 Localização: Produto.java (linhas 4-7)</h4>
+            <div class="code-box">
+<pre><code>// ATRIBUTOS PROTEGIDOS
+<span class="keyword">protected</span> int codigo;
+<span class="keyword">protected</span> String nome;
+<span class="keyword">protected</span> String marca;
+<span class="keyword">protected</span> double valor;
+
+// Acessados nas classes filhas
+// Eletronicos.java
+@Override
+public void imprimeFichaProduto() {
+    super.imprimeFichaProduto();
+    System.out.println("Tipo: " + <span class="destaque">tipo</span>);  // Acessa seu atributo
+    // Poderia acessar: codigo, nome, marca, valor
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="box explicacao">
+            <h4>💡 O que significa protected?</h4>
+            <div class="visibilidade">
+                <div class="vis-item sim">✅ Acessível na própria classe</div>
+                <div class="vis-item sim">✅ Acessível nas classes filhas</div>
+                <div class="vis-item sim">✅ Acessível no mesmo pacote</div>
+                <div class="vis-item nao">❌ Não acessível fora do pacote</div>
+            </div>
+            
+            <h4>🎯 Por que usar?</h4>
+            <p>Permite que as classes filhas (Eletronicos, Tvs, etc.) acessem os atributos da classe pai sem precisar usar getters.</p>
+            
+            <h4>📌 Exemplo:</h4>
+<pre>// Em Tvs.java, posso acessar diretamente:
+System.out.println("Código: " + <span class="destaque">codigo</span>);  // protected de Produto
+System.out.println("Nome: " + <span class="destaque">nome</span>);      // protected de Produto</pre>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 13: SOBRESCRITA DE MÉTODO -->
+    <section class="slide">
+        <div class="conceito-header">
+            <h3>✅ 9. SOBRESCRITA DE MÉTODO</h3>
+        </div>
+
+        <div class="box">
+            <h4>📍 Localização: Eletronicos.java, Tvs.java, Computadores.java, Radios.java</h4>
+            <div class="code-box">
+<pre><code>// Produto.java - Método ORIGINAL
+public void imprimeFichaProduto() {
+    System.out.println("=== PRODUTO ===");
+    System.out.println("Código: " + codigo);
+}
+
+// Eletronicos.java - SOBRESCRITA 1
+<span class="keyword">@Override</span>
+public void imprimeFichaProduto() {
+    <span class="keyword">super</span>.imprimeFichaProduto();  // Chama o método do pai
+    System.out.println("Tipo: " + tipo);     // Adiciona informação
+}
+
+// Tvs.java - SOBRESCRITA 2
+<span class="keyword">@Override</span>
+public void imprimeFichaProduto() {
+    <span class="keyword">super</span>.imprimeFichaProduto();  // Chama Eletronicos
+    System.out.println("Tamanho: " + tamanho + " polegadas");
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="box explicacao">
+            <h4>💡 O que é sobrescrita?</h4>
+            <p>É quando uma classe filha <strong>redefine</strong> um método da classe pai, mas mantendo a mesma assinatura.</p>
+            
+            <h4>🎯 Annotation @Override:</h4>
+            <p>Indica explicitamente que estamos sobrescrevendo um método. Ajuda a evitar erros.</p>
+            
+            <h4>📌 Chamada em cascata:</h4>
+            <div class="cascata">
+                <div>1️⃣ Tvs.imprimeFichaProduto()</div>
+                <div>↓ chama super</div>
+                <div>2️⃣ Eletronicos.imprimeFichaProduto()</div>
+                <div>↓ chama super</div>
+                <div>3️⃣ Produto.imprimeFichaProduto()</div>
+            </div>
+            <p>Resultado: Imprime informações de todos os níveis!</p>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 14: TRATAMENTO DE EXCEÇÃO -->
+    <section class="slide">
+        <div class="conceito-header">
+            <h3>✅ 10. TRATAMENTO DE EXCEÇÃO</h3>
+        </div>
+
+        <div class="box">
+            <h4>📍 Localização: App.java (linha 14)</h4>
+            <div class="code-box">
+<pre><code>public static void main(String[] args) <span class="keyword">throws Exception</span> {
+    int opcao = 0;
+    
+    do {
+        exibirMenu();
+        System.out.print("Escolha uma opção: ");
+        opcao = scanner.nextInt();  // Pode lançar InputMismatchException
+        scanner.nextLine();
+        
+        // ... código do menu
+        
+    } while (opcao != 0);
+    
+    scanner.close();
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="box explicacao">
+            <h4>💡 O que é?</h4>
+            <p>A declaração <code>throws Exception</code> indica que o método pode lançar exceções que não são tratadas internamente.</p>
+            
+            <h4>🎯 Exceções possíveis:</h4>
+            <ul>
+                <li><strong>InputMismatchException:</strong> Usuário digita texto ao invés de número</li>
+                <li><strong>NoSuchElementException:</strong> Problemas com o Scanner</li>
+            </ul>
+            
+            <h4>📌 Tratamento básico:</h4>
+            <p>Neste projeto acadêmico, usamos <code>throws Exception</code> para simplificar. Em sistemas reais, seria usado try-catch:</p>
+            <div class="code-box">
+<pre><code>try {
+    opcao = scanner.nextInt();
+} catch (InputMismatchException e) {
+    System.out.println("Erro: Digite apenas números!");
+    scanner.nextLine();
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 15: COMO EXECUTAR -->
+    <section class="slide">
+        <h2>5. Como Executar o Sistema</h2>
+        
+        <div class="box">
+            <h3>💻 Passo 1: Compilação</h3>
+            <div class="code-box">
+<pre><code>cd src
+javac *.java</code></pre>
+            </div>
+            <p>Compila todos os arquivos .java e gera os arquivos .class</p>
+        </div>
+
+        <div class="box">
+            <h3>▶️ Passo 2: Execução</h3>
+            <div class="code-box">
+<pre><code>java App</code></pre>
+            </div>
+            <p>Inicia o sistema com o menu principal</p>
+        </div>
+
+        <div class="box">
+            <h3>🎯 Passo 3: Testando</h3>
+            <ol>
+                <li>Digite <strong>1</strong> para cadastrar um produto</li>
+                <li>Escolha o tipo (1-TV, 2-Computador, 3-Rádio)</li>
+                <li>Preencha os dados solicitados</li>
+                <li>Digite <strong>2</strong> para listar e ver o resultado</li>
+                <li>Repita para cadastrar clientes (opção 3 e 4)</li>
+            </ol>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="proximoSlide()">Próximo →</button>
+        </div>
+    </section>
+
+    <!-- SLIDE 16: CONCLUSÃO -->
+    <section class="slide slide-final">
+        <h2>Conclusão</h2>
+        
+        <div class="box conclusao">
+            <h3>✅ Objetivos Alcançados</h3>
+            <ul>
+                <li>✔️ Sistema funcional de cadastro de eletrodomésticos</li>
+                <li>✔️ 10 conceitos de POO aplicados e demonstrados</li>
+                <li>✔️ Código organizado e bem estruturado</li>
+                <li>✔️ Hierarquia de classes com 3 níveis de herança</li>
+                <li>✔️ Funcionalidades completas conforme especificação</li>
+            </ul>
+        </div>
+
+        <div class="box resumo-conceitos">
+            <h3>📚 Conceitos Demonstrados</h3>
+            <div class="lista-conceitos-final">
+                <span>✅ Abstração</span>
+                <span>✅ Encapsulamento</span>
+                <span>✅ Herança</span>
+                <span>✅ Polimorfismo</span>
+                <span>✅ Composição/Agregação</span>
+                <span>✅ Classes</span>
+                <span>✅ Classe Abstrata</span>
+                <span>✅ Atributo Protegido</span>
+                <span>✅ Método Protegido</span>
+                <span>✅ Sobrescrita</span>
+                <span>✅ Exceção</span>
+            </div>
+        </div>
+
+        <div class="agradecimento">
+            <h2>Obrigado!</h2>
+            <p>GRUPO I - Programação Orientada a Objetos</p>
+            <p class="membros">Henrique • Veridiana • Antônio • André</p>
+        </div>
+
+        <div class="navegacao">
+            <button onclick="slideAnterior()">← Anterior</button>
+            <button onclick="voltarInicio()">↺ Voltar ao Início</button>
+        </div>
+    </section>
+
+    <script src="apresentacao.js"></script>
+</body>
+</html>

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação POO - Cadastro de Eletrodomésticos</title>
+    <link rel="stylesheet" href="apresentacao_scroll.css">
+</head>
+<body>
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- SCROLL INDICATOR -->
+    <div class="scroll-indicator" id="scrollIndicator">
+        <div class="mouse">
+            <div class="wheel"></div>
+        </div>
+        <p>Role para baixo</p>
+    </div>
+
+    <!-- SECTION 1: CAPA -->
+    <section class="section section-hero" data-section="1">
+        <div class="hero-content animate-fade-in">
+            <h1 class="title-main">Cadastro de Eletrodomésticos</h1>
+            <h2 class="subtitle-main">Sistema de Loja - Projeto POO</h2>
+            
+            <div class="grupo-card animate-slide-up">
+                <h3>GRUPO I</h3>
+                <div class="membros-grid">
+                    <div class="membro-card">
+                        <div class="membro-icon">👤</div>
+                        <p>Henrique</p>
+                    </div>
+                    <div class="membro-card">
+                        <div class="membro-icon">👤</div>
+                        <p>Veridiana</p>
+                    </div>
+                    <div class="membro-card">
+                        <div class="membro-icon">👤</div>
+                        <p>Antônio</p>
+                    </div>
+                    <div class="membro-card">
+                        <div class="membro-icon">👤</div>
+                        <p>André</p>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="info-curso">Programação Orientada a Objetos - 2025</p>
+        </div>
+    </section>
+
+    <!-- SECTION 2: DESCRIÇÃO -->
+    <section class="section" data-section="2">
+        <div class="container">
+            <h2 class="section-title">📋 Descrição do Projeto</h2>
+            
+            <div class="content-grid">
+                <div class="card animate-slide-left">
+                    <h3>🎯 Objetivo</h3>
+                    <p>Sistema de cadastro de produtos eletrodomésticos para uma loja, com gerenciamento completo de clientes e pedidos utilizando conceitos de Programação Orientada a Objetos.</p>
+                </div>
+
+                <div class="card animate-slide-right">
+                    <h3>💼 Regras de Negócio</h3>
+                    <ul>
+                        <li>Todo produto possui código, nome, marca e valor</li>
+                        <li>3 categorias: TVs, Computadores e Rádios</li>
+                        <li>Cada tipo tem especificação única</li>
+                        <li>Cadastro de clientes com ID, nome e telefone</li>
+                        <li>Pedidos vinculam cliente e produtos</li>
+                        <li>Cálculo automático de parcelamento</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card funcionalidades animate-fade-in">
+                <h3>⚙️ Funcionalidades Implementadas</h3>
+                <div class="func-grid">
+                    <div class="func-item">✓ Cadastro de Produtos</div>
+                    <div class="func-item">✓ Listagem de Produtos</div>
+                    <div class="func-item">✓ Cadastro de Clientes</div>
+                    <div class="func-item">✓ Listagem de Clientes</div>
+                    <div class="func-item">✓ Cálculo de Parcelamento</div>
+                    <div class="func-item">✓ Menu Interativo</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: ESTRUTURA -->
+    <section class="section" data-section="3">
+        <div class="container">
+            <h2 class="section-title">🏗️ Estrutura do Projeto</h2>
+            
+            <div class="estrutura-grid">
+                <div class="card animate-slide-left">
+                    <h3>📁 Arquivos do Projeto</h3>
+                    <p style="margin-bottom: 20px; color: #64b5f6;">💡 Clique em qualquer arquivo para visualizar o código completo</p>
+                    <div class="file-tree">
+                        <div class="file-item main clickable" onclick="openFileViewer('App')">📄 App.java <span>- Main (170 linhas)</span></div>
+                        <div class="file-item abstract clickable" onclick="openFileViewer('Produto')">📄 Produto.java <span>- Classe Abstrata (92 linhas)</span></div>
+                        <div class="file-item clickable" onclick="openFileViewer('Eletronicos')">📄 Eletronicos.java <span>- Herança Nível 1 (41 linhas)</span></div>
+                        <div class="file-item child clickable" onclick="openFileViewer('Tvs')">📄 Tvs.java <span>- Especialização (32 linhas)</span></div>
+                        <div class="file-item child clickable" onclick="openFileViewer('Computadores')">📄 Computadores.java <span>- Especialização (32 linhas)</span></div>
+                        <div class="file-item child clickable" onclick="openFileViewer('Radios')">📄 Radios.java <span>- Especialização (32 linhas)</span></div>
+                        <div class="file-item clickable" onclick="openFileViewer('Cliente')">📄 Cliente.java <span>- Entidade (58 linhas)</span></div>
+                        <div class="file-item composite clickable" onclick="openFileViewer('Pedido')">📄 Pedido.java <span>- Composição (140 linhas)</span></div>
+                    </div>
+                </div>
+
+                <div class="card animate-slide-right">
+                    <h3>🔗 Hierarquia de Classes</h3>
+                    <div class="hierarchy">
+                        <div class="hierarchy-level">
+                            <div class="class-box abstract">Produto<br><small>(abstrata)</small></div>
+                        </div>
+                        <div class="arrow-down">↓</div>
+                        <div class="hierarchy-level">
+                            <div class="class-box">Eletronicos</div>
+                        </div>
+                        <div class="arrow-down">↓</div>
+                        <div class="hierarchy-level multi">
+                            <div class="class-box child">Tvs</div>
+                            <div class="class-box child">Computadores</div>
+                            <div class="class-box child">Radios</div>
+                        </div>
+                        <div class="separator"></div>
+                        <div class="hierarchy-level">
+                            <div class="class-box independent">Cliente</div>
+                        </div>
+                        <div class="hierarchy-level">
+                            <div class="class-box composite">Pedido</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: TERMINAL INTERATIVO -->
+    <section class="section section-dark" data-section="4">
+        <div class="container">
+            <h2 class="section-title">💻 Terminal Interativo</h2>
+            
+            <div class="terminal-container animate-scale-in">
+                <div class="terminal" id="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <span class="btn-close"></span>
+                            <span class="btn-minimize"></span>
+                            <span class="btn-maximize"></span>
+                        </div>
+                        <div class="terminal-title">PowerShell - Sistema Eletrodomésticos</div>
+                        <button class="btn-clear-term" onclick="limparTerminal()">🗑️ Limpar</button>
+                    </div>
+                    
+                    <div class="terminal-body" id="terminalBody">
+                        <div class="terminal-welcome">
+╔══════════════════════════════════════════════════════════════╗
+║  🏪 SISTEMA DE CADASTRO DE ELETRODOMÉSTICOS                  ║
+║  📚 Execute comandos Java para interagir com o sistema       ║
+╚══════════════════════════════════════════════════════════════╝
+
+<span style="color: #66bb6a;">✓ Terminal pronto!</span> Digite <span style="color: #ffa726;">help</span> para ver os comandos disponíveis.
+
+                        </div>
+                    </div>
+                    
+                    <div class="terminal-input-container">
+                        <span class="terminal-prompt">PS C:\...\src></span>
+                        <input type="text" 
+                               id="terminalInput" 
+                               class="terminal-input" 
+                               placeholder="Digite um comando (ex: java App)..." 
+                               autocomplete="off" />
+                    </div>
+                </div>
+                
+                <div class="terminal-help animate-slide-up">
+                    <h4>📖 Comandos Disponíveis</h4>
+                    <div class="command-list">
+                        <div class="command-item">
+                            <code>javac *.java</code>
+                            <span>Compilar todos os arquivos Java</span>
+                        </div>
+                        <div class="command-item">
+                            <code>java App</code>
+                            <span>Executar o sistema (menu interativo)</span>
+                        </div>
+                        <div class="command-item">
+                            <code>dir</code> / <code>ls</code>
+                            <span>Listar arquivos do diretório</span>
+                        </div>
+                        <div class="command-item">
+                            <code>help</code>
+                            <span>Mostrar esta ajuda</span>
+                        </div>
+                        <div class="command-item">
+                            <code>clear</code>
+                            <span>Limpar o terminal</span>
+                        </div>
+                    </div>
+                    <div class="tip-box">
+                        <strong>💡 Dica:</strong> Após executar <code>java App</code>, use as opções do menu (1-5) para interagir com o sistema!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTIONS DOS CONCEITOS POO (simplificadas para o exemplo) -->
+    <!-- CONCEITO 1: ABSTRAÇÃO -->
+    <section class="section section-conceito" data-section="5">
+        <div class="container">
+            <div class="conceito-header animate-fade-in">
+                <span class="conceito-numero">1</span>
+                <h2>Abstração</h2>
+            </div>
+            
+            <div class="conceito-content">
+                <div class="card code-card animate-slide-up">
+                    <div class="code-location">📁 Produto.java (linhas 4-8)</div>
+                    <pre><code><span class="keyword">public abstract class</span> <span class="class-name">Produto</span> {
+    <span class="keyword">protected</span> <span class="type">int</span> codigo;
+    <span class="keyword">protected</span> <span class="type">String</span> nome;
+    <span class="keyword">protected</span> <span class="type">String</span> marca;
+    <span class="keyword">protected</span> <span class="type">double</span> valor;
+    
+    <span class="comment">// Método abstrato - cada subclasse implementa</span>
+    <span class="keyword">public abstract void</span> <span class="method">imprimeFichaProduto</span>();
+}</code></pre>
+                </div>
+                
+                <div class="card explicacao-card animate-fade-in">
+                    <h4>📖 Explicação</h4>
+                    <p><strong>Abstração</strong> é representar conceitos do mundo real em classes, focando apenas no que é essencial e escondendo detalhes complexos.</p>
+                    
+                    <div class="exemplo-box">
+                        <strong>💡 Exemplo Prático:</strong>
+                        <p>A classe <code>Produto</code> é abstrata porque não existe um "produto genérico" na loja real - existem TVs, Computadores, Rádios. A abstração permite definir as características comuns (código, nome, marca, valor) sem precisar criar um produto específico.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEITO 2: ENCAPSULAMENTO -->
+    <section class="section section-conceito" data-section="6">
+        <div class="container">
+            <div class="conceito-header animate-fade-in">
+                <span class="conceito-numero">2</span>
+                <h2>Encapsulamento</h2>
+            </div>
+            
+            <div class="conceito-content">
+                <div class="card code-card animate-slide-up">
+                    <div class="code-location">📁 Cliente.java (linhas 4-8)</div>
+                    <pre><code><span class="keyword">public class</span> <span class="class-name">Cliente</span> {
+    <span class="keyword">private</span> <span class="type">int</span> id;
+    <span class="keyword">private</span> <span class="type">String</span> nome;
+    <span class="keyword">private</span> <span class="type">String</span> telefone;
+    
+    <span class="comment">// Getters e Setters controlam o acesso</span>
+    <span class="keyword">public</span> <span class="type">String</span> <span class="method">getNome</span>() { <span class="keyword">return</span> nome; }
+    <span class="keyword">public void</span> <span class="method">setNome</span>(<span class="type">String</span> nome) { <span class="keyword">this</span>.nome = nome; }
+}</code></pre>
+                </div>
+                
+                <div class="card explicacao-card animate-fade-in">
+                    <h4>📖 Explicação</h4>
+                    <p><strong>Encapsulamento</strong> é proteger os dados internos de uma classe, permitindo acesso apenas através de métodos públicos (getters/setters).</p>
+                    
+                    <div class="exemplo-box">
+                        <strong>💡 Exemplo Prático:</strong>
+                        <p>Os atributos de Cliente são <code>private</code>, impedindo acesso direto. Para alterar o nome, é preciso usar <code>setNome()</code>, que pode validar os dados antes de alterar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEITO 3: HERANÇA -->
+    <section class="section section-conceito" data-section="7">
+        <div class="container">
+            <div class="conceito-header animate-fade-in">
+                <span class="conceito-numero">3</span>
+                <h2>Herança</h2>
+            </div>
+            
+            <div class="conceito-content">
+                <div class="card code-card animate-slide-up">
+                    <div class="code-location">📁 Eletronicos.java (linha 4) | Tvs.java (linha 4)</div>
+                    <pre><code><span class="comment">// Eletronicos herda de Produto</span>
+<span class="keyword">public class</span> <span class="class-name">Eletronicos</span> <span class="keyword">extends</span> <span class="class-name">Produto</span> {
+    <span class="keyword">private</span> <span class="type">String</span> tipo;
+    <span class="comment">// Herda: codigo, nome, marca, valor</span>
+}
+
+<span class="comment">// Tvs herda de Eletronicos (3 níveis!)</span>
+<span class="keyword">public class</span> <span class="class-name">Tvs</span> <span class="keyword">extends</span> <span class="class-name">Eletronicos</span> {
+    <span class="keyword">private</span> <span class="type">int</span> tamanho;
+    <span class="comment">// Herda: codigo, nome, marca, valor, tipo</span>
+}</code></pre>
+                </div>
+                
+                <div class="card explicacao-card animate-fade-in">
+                    <h4>📖 Explicação</h4>
+                    <p><strong>Herança</strong> permite que uma classe filha receba atributos e métodos de uma classe pai, promovendo reuso de código.</p>
+                    
+                    <div class="exemplo-box">
+                        <strong>💡 Exemplo Prático:</strong>
+                        <p>Tvs → Eletronicos → Produto (3 níveis de herança). A classe Tvs não precisa redefinir código, nome, marca e valor - ela herda automaticamente da hierarquia!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEITO 4: POLIMORFISMO -->
+    <section class="section section-conceito" data-section="8">
+        <div class="container">
+            <div class="conceito-header animate-fade-in">
+                <span class="conceito-numero">4</span>
+                <h2>Polimorfismo</h2>
+            </div>
+            
+            <div class="conceito-content">
+                <div class="card code-card animate-slide-up">
+                    <div class="code-location">📁 Tvs.java (linha 16) | Computadores.java (linha 16)</div>
+                    <pre><code><span class="comment">// Implementação em Tvs</span>
+<span class="keyword">@Override</span>
+<span class="keyword">public void</span> <span class="method">imprimeFichaProduto</span>() {
+    <span class="keyword">super</span>.imprimeFichaProduto();
+    System.out.println(<span class="string">"Tamanho: "</span> + tamanho + <span class="string">" polegadas"</span>);
+}
+
+<span class="comment">// Implementação em Computadores</span>
+<span class="keyword">@Override</span>
+<span class="keyword">public void</span> <span class="method">imprimeFichaProduto</span>() {
+    <span class="keyword">super</span>.imprimeFichaProduto();
+    System.out.println(<span class="string">"Memória RAM: "</span> + memoriaRAM + <span class="string">" GB"</span>);
+}
+
+<span class="comment">// Implementação em Radios</span>
+<span class="keyword">@Override</span>
+<span class="keyword">public void</span> <span class="method">imprimeFichaProduto</span>() {
+    <span class="keyword">super</span>.imprimeFichaProduto();
+    System.out.println(<span class="string">"Potência: "</span> + potencia + <span class="string">" W"</span>);
+}</code></pre>
+                </div>
+                
+                <div class="card explicacao-card animate-fade-in">
+                    <h4>📖 Explicação</h4>
+                    <p><strong>Polimorfismo</strong> permite que o mesmo método tenha comportamentos diferentes dependendo da classe que o implementa.</p>
+                    
+                    <div class="exemplo-box">
+                        <strong>💡 Exemplo Prático:</strong>
+                        <p>O método <code>imprimeFichaProduto()</code> existe em todas as classes, mas cada uma exibe informações específicas: Tvs mostra tamanho, Computadores mostra RAM, Rádios mostra potência!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEITO 5: COMPOSIÇÃO/AGREGAÇÃO -->
+    <section class="section section-conceito" data-section="9">
+        <div class="container">
+            <div class="conceito-header animate-fade-in">
+                <span class="conceito-numero">5</span>
+                <h2>Composição / Agregação</h2>
+            </div>
+            
+            <div class="conceito-content">
+                <div class="card code-card animate-slide-up">
+                    <div class="code-location">📁 Pedido.java (linhas 7-8)</div>
+                    <pre><code><span class="keyword">public class</span> <span class="class-name">Pedido</span> {
+    <span class="keyword">private</span> <span class="class-name">Cliente</span> cliente;
+    <span class="keyword">private</span> ArrayList&lt;<span class="class-name">Produto</span>&gt; produtos;
+    
+    <span class="comment">// Pedido CONTÉM Cliente e Produtos</span>
+    <span class="keyword">public void</span> <span class="method">adicionaProduto</span>(<span class="class-name">Produto</span> p) {
+        produtos.add(p);
+    }
+}</code></pre>
+                </div>
+                
+                <div class="card explicacao-card animate-fade-in">
+                    <h4>📖 Explicação</h4>
+                    <p><strong>Composição/Agregação</strong> é quando uma classe contém objetos de outras classes como atributos, criando relacionamentos "tem um".</p>
+                    
+                    <div class="exemplo-box">
+                        <strong>💡 Exemplo Prático:</strong>
+                        <p>Um Pedido TEM UM Cliente e TEM VÁRIOS Produtos. A classe Pedido agrega essas entidades para formar um pedido completo na loja!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEITO 6: USO DE CLASSES -->
+    <section class="section section-conceito" data-section="10">
+        <div class="container">
+            <div class="conceito-header animate-fade-in">
+                <span class="conceito-numero">6</span>
+                <h2>Uso de Classes</h2>
+            </div>
+            
+            <div class="conceito-content">
+                <div class="card code-card animate-slide-up">
+                    <div class="code-location">📁 App.java (linhas 9-13)</div>
+                    <pre><code><span class="comment">// Arrays nativos para armazenar objetos</span>
+<span class="class-name">Produto</span>[] listaProdutos = <span class="keyword">new</span> <span class="class-name">Produto</span>[100];
+<span class="class-name">Cliente</span>[] listaClientes = <span class="keyword">new</span> <span class="class-name">Cliente</span>[50];
+
+<span class="comment">// Criando objetos de diferentes classes</span>
+<span class="class-name">Tvs</span> tv = <span class="keyword">new</span> <span class="class-name">Tvs</span>(1, <span class="string">"Smart TV 4K"</span>, <span class="string">"Samsung"</span>, 2500.00, 55);
+
+<span class="class-name">Computadores</span> pc = <span class="keyword">new</span> <span class="class-name">Computadores</span>(2, <span class="string">"Notebook"</span>, <span class="string">"Dell"</span>, 3000.00, 16);
+
+<span class="class-name">Cliente</span> cliente = <span class="keyword">new</span> <span class="class-name">Cliente</span>(1, <span class="string">"João Silva"</span>, <span class="string">"11999999999"</span>);</code></pre>
+                </div>
+                
+                <div class="card explicacao-card animate-fade-in">
+                    <h4>📖 Explicação</h4>
+                    <p><strong>Uso de Classes</strong> demonstra como instanciar e utilizar objetos das classes criadas, aplicando os conceitos na prática.</p>
+                    
+                    <div class="exemplo-box">
+                        <strong>💡 Exemplo Prático:</strong>
+                        <p>O sistema usa 8 classes diferentes trabalhando juntas: App coordena tudo, criando objetos de Tvs, Computadores, Radios e Clientes, armazenando em arrays nativos do Java!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEITO 7: CLASSE ABSTRATA -->
+    <section class="section section-conceito" data-section="11">
+        <div class="container">
+            <div class="conceito-header animate-fade-in">
+                <span class="conceito-numero">7</span>
+                <h2>Classe Abstrata</h2>
+            </div>
+            
+            <div class="conceito-content">
+                <div class="card code-card animate-slide-up">
+                    <div class="code-location">📁 Produto.java (linha 3)</div>
+                    <pre><code><span class="keyword">public abstract class</span> <span class="class-name">Produto</span> {
+    <span class="comment">// Não pode ser instanciada diretamente!</span>
+    
+    <span class="comment">// ❌ ERRO: Produto p = new Produto();</span>
+    <span class="comment">// ✓ CORRETO: Produto p = new Tvs();</span>
+    
+    <span class="keyword">public abstract void</span> <span class="method">imprimeFichaProduto</span>();
+    <span class="comment">// Método abstrato - obriga subclasses a implementar</span>
+}</code></pre>
+                </div>
+                
+                <div class="card explicacao-card animate-fade-in">
+                    <h4>📖 Explicação</h4>
+                    <p><strong>Classe Abstrata</strong> é uma classe que não pode ser instanciada diretamente e serve como modelo para outras classes.</p>
+                    
+                    <div class="exemplo-box">
+                        <strong>💡 Exemplo Prático:</strong>
+                        <p>Não faz sentido criar um "Produto genérico" na loja - você cria uma TV, um Computador ou um Rádio. Por isso Produto é abstrata e só pode ser usada através de suas subclasses concretas!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEITO 8: ATRIBUTO PROTEGIDO -->
+    <section class="section section-conceito" data-section="12">
+        <div class="container">
+            <div class="conceito-header animate-fade-in">
+                <span class="conceito-numero">8</span>
+                <h2>Atributo Protegido</h2>
+            </div>
+            
+            <div class="conceito-content">
+                <div class="card code-card animate-slide-up">
+                    <div class="code-location">📁 Produto.java (linhas 5-8)</div>
+                    <pre><code><span class="comment">// Em Produto (classe pai)</span>
+<span class="keyword">protected</span> <span class="type">int</span> codigo;
+<span class="keyword">protected</span> <span class="type">String</span> nome;
+<span class="keyword">protected</span> <span class="type">String</span> marca;
+<span class="keyword">protected</span> <span class="type">double</span> valor;
+
+<span class="comment">// Tvs, Computadores e Radios podem acessar TODOS esses atributos!</span>
+<span class="comment">// Nota: Em Eletronicos, o atributo 'tipo' é private, não protected</span></code></pre>
+                </div>
+                
+                <div class="card explicacao-card animate-fade-in">
+                    <h4>📖 Explicação</h4>
+                    <p><strong>Atributo Protegido</strong> (protected) permite que subclasses acessem o atributo diretamente, mas mantém invisível para outras classes.</p>
+                    
+                    <div class="exemplo-box">
+                        <strong>💡 Visibilidade:</strong>
+                        <p>✓ Produto pode acessar<br>
+                        ✓ Eletronicos pode acessar<br>
+                        ✓ Tvs pode acessar<br>
+                        ❌ Cliente NÃO pode acessar<br>
+                        ❌ App NÃO pode acessar diretamente</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEITO 9: MÉTODO PROTEGIDO -->
+    <section class="section section-conceito" data-section="13">
+        <div class="container">
+            <div class="conceito-header animate-fade-in">
+                <span class="conceito-numero">9</span>
+                <h2>Método Protegido</h2>
+            </div>
+            
+            <div class="conceito-content">
+                <div class="card code-card animate-slide-up">
+                    <div class="code-location">📁 Produto.java (linha 46) | Eletronicos.java (linha 24)</div>
+                    <pre><code><span class="comment">// Em Produto - Método protected para calcular desconto</span>
+<span class="keyword">protected</span> <span class="type">double</span> <span class="method">calculaDesconto</span>(<span class="type">double</span> percentual) {
+    <span class="keyword">return</span> valor * (percentual / 100.0);
+}
+
+<span class="comment">// Em Eletronicos - Usando o método protegido da classe pai</span>
+<span class="keyword">public void</span> <span class="method">aplicarDesconto</span>(<span class="type">double</span> percentual) {
+    <span class="type">double</span> valorDesconto = <span class="method">calculaDesconto</span>(percentual);
+    System.out.println(<span class="string">"Desconto de "</span> + percentual + <span class="string">"%: R$ "</span> + valorDesconto);
+    System.out.println(<span class="string">"Valor final: R$ "</span> + (valor - valorDesconto));
+}</code></pre>
+                </div>
+                
+                <div class="card explicacao-card animate-fade-in">
+                    <h4>📖 Explicação</h4>
+                    <p><strong>Método Protegido</strong> é acessível apenas dentro da própria classe e suas subclasses. É usado para compartilhar comportamentos entre classes relacionadas por herança.</p>
+                    
+                    <div class="exemplo-box">
+                        <strong>💡 Exemplo Prático:</strong>
+                        <p>O método calculaDesconto() é protected - invisível para App.java, mas disponível para Eletronicos usar! É como uma ferramenta "só para a família" que outras classes não podem acessar diretamente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEITO 10: SOBRESCRITA DE MÉTODO -->
+    <section class="section section-conceito" data-section="14">
+        <div class="container">
+            <div class="conceito-header animate-fade-in">
+                <span class="conceito-numero">10</span>
+                <h2>Sobrescrita de Método (@Override)</h2>
+            </div>
+            
+            <div class="conceito-content">
+                <div class="card code-card animate-slide-up">
+                    <div class="code-location">📁 Eletronicos.java (linha 19) | Tvs.java (linha 22)</div>
+                    <pre><code><span class="comment">// Em Eletronicos</span>
+<span class="keyword">@Override</span>
+<span class="keyword">public void</span> <span class="method">imprimeFichaProduto</span>() {
+    <span class="keyword">super</span>.imprimeFichaProduto();  <span class="comment">// Chama versão do pai</span>
+    System.out.println(<span class="string">"Tipo: "</span> + tipo);
+}
+
+<span class="comment">// Em Tvs (sobrescreve NOVAMENTE)</span>
+<span class="keyword">@Override</span>
+<span class="keyword">public void</span> <span class="method">imprimeFichaProduto</span>() {
+    <span class="keyword">super</span>.imprimeFichaProduto();  <span class="comment">// Chama Eletronicos</span>
+    System.out.println(<span class="string">"Tamanho: "</span> + tamanho + <span class="string">" polegadas"</span>);
+}
+
+<span class="comment">// Cascata de chamadas: Tvs → Eletronicos → Produto</span></code></pre>
+                </div>
+                
+                <div class="card explicacao-card animate-fade-in">
+                    <h4>📖 Explicação</h4>
+                    <p><strong>Sobrescrita (@Override)</strong> permite que uma subclasse reimplemente um método da classe pai com comportamento específico.</p>
+                    
+                    <div class="exemplo-box">
+                        <strong>💡 Cascata de Chamadas:</strong>
+                        <p>1️⃣ Tvs.imprimeFichaProduto() chama super<br>
+                        2️⃣ Eletronicos.imprimeFichaProduto() chama super<br>
+                        3️⃣ Produto.imprimeFichaProduto() executa<br>
+                        4️⃣ Volta para Eletronicos (imprime tipo)<br>
+                        5️⃣ Volta para Tvs (imprime tamanho)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEITO 11: TRATAMENTO DE EXCEÇÃO -->
+    <section class="section section-conceito" data-section="15">
+        <div class="container">
+            <div class="conceito-header animate-fade-in">
+                <span class="conceito-numero">11</span>
+                <h2>Tratamento de Exceção</h2>
+            </div>
+            
+            <div class="conceito-content">
+                <div class="card code-card animate-slide-up">
+                    <div class="code-location">📁 Produto.java (linha 36) | App.java (linha 161)</div>
+                    <pre><code><span class="comment">// Em Produto - Método que lança exceção</span>
+<span class="keyword">public void</span> <span class="method">alteraValorProduto</span>(<span class="type">double</span> novoValor) <span class="keyword">throws</span> <span class="class-name">Exception</span> {
+    <span class="keyword">if</span> (novoValor <= 0) {
+        <span class="keyword">throw new</span> <span class="class-name">Exception</span>(<span class="string">"Erro: O valor deve ser positivo!"</span>);
+    }
+    <span class="keyword">this</span>.valor = novoValor;
+    System.out.println(<span class="string">"Valor alterado para R$ "</span> + novoValor);
+}
+
+<span class="comment">// Em App.java - Capturando a exceção</span>
+<span class="keyword">try</span> {
+    produtoEncontrado.alteraValorProduto(novoValor);
+    System.out.println(<span class="string">"Valor alterado com sucesso!"</span>);
+} <span class="keyword">catch</span> (<span class="class-name">Exception</span> e) {
+    System.out.println(<span class="string">"Erro ao alterar valor: "</span> + e.getMessage());
+}</code></pre>
+                </div>
+                
+                <div class="card explicacao-card animate-fade-in">
+                    <h4>📖 Explicação</h4>
+                    <p><strong>Tratamento de Exceção</strong> permite validar dados e lidar com erros de forma controlada, evitando que o programa trave inesperadamente.</p>
+                    
+                    <div class="exemplo-box">
+                        <strong>💡 Exemplo Prático:</strong>
+                        <p>Se o usuário tentar alterar o valor para R$ -50 ou R$ 0, o método lança uma Exception. O bloco try-catch captura o erro e exibe uma mensagem amigável ao invés de encerrar o programa! Nova opção 5 no menu permite testar isso.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SECTION FINAL -->
+    <section class="section section-final" data-section="final">
+        <div class="container">
+            <h2 class="section-title">✅ Conclusão</h2>
+            
+            <div class="card conclusao-card animate-scale-in">
+                <h3>🎯 Objetivos Alcançados</h3>
+                <div class="check-list">
+                    <div class="check-item">✓ Sistema funcional de cadastro implementado</div>
+                    <div class="check-item">✓ Todos os 10+ conceitos de POO aplicados</div>
+                    <div class="check-item">✓ Hierarquia de classes bem estruturada</div>
+                    <div class="check-item">✓ Código organizado e documentado</div>
+                    <div class="check-item">✓ Sistema testado e validado</div>
+                </div>
+            </div>
+
+            <div class="card agradecimento animate-fade-in">
+                <h2>Obrigado! 🎉</h2>
+                <p class="membros">Henrique • Veridiana • Antônio • André</p>
+                <p class="info">GRUPO I - Programação Orientada a Objetos</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL VISUALIZADOR DE ARQUIVOS -->
+    <div id="fileViewerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalFileName">📄 Arquivo.java</h2>
+                <span class="close-modal" onclick="closeFileViewer()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="modalFileDescription" class="file-description"></div>
+                <div id="modalFileCode" class="file-code-container"></div>
+                <div id="modalFileExplanation" class="file-explanation"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="apresentacao_scroll.js"></script>
+</body>
+</html>
